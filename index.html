@@ -183,6 +183,24 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
   .barra{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Mudanças de 30 dez 2026 */
+.accoes .leve{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.accoes .leve:hover{background:#ffffff1f}
+.preco-nota{margin-top:14px;font-size:16px;line-height:1.45}
+.custo,.pedido,.ja{max-width:680px;margin-inline:auto}
+.custo .valor{margin-top:16px;font:800 clamp(46px,14vw,64px)/1 Baloo,sans-serif;color:var(--amarelo)}
+.custo p{margin-top:12px}
+.custo ul{margin:18px 0 0;padding-left:22px}
+.custo li{padding:4px 0}
+.pedido{margin-top:34px}
+.pedido label{margin-top:0;font-size:19px}
+.pedido .whats{width:100%;min-height:62px;font-size:21px;margin-top:18px;background:var(--amarelo);color:var(--noite)}
+.pedido .whats:hover{background:#ffd566}
+.pedido>p{margin-top:12px}
+.pedido .folha{background:#fff;color:var(--noite);border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.ja{margin-top:44px;padding-top:34px;border-top:1px solid #ffffff66}
+.ja .passos{margin-top:22px;max-width:none}
+@media(min-width:760px){.pedido .whats{width:auto}}
 </style>
 </head>
 <body>
@@ -193,8 +211,9 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
     <h1>O seu filho sabe a tabuada. E sabe fazer o dinheiro durar até sexta-feira?</h1>
     <p class="entrada">São 161 páginas ilustradas para crianças dos 10 aos 13 anos, inspiradas no que se ensina nas melhores escolas do mundo: dinheiro, emoções, burlas, falar em público e pensar pela própria cabeça.</p>
     <p class="accoes"><a class="botao" href="#comprar">Quero o livro por <span data-preco>4.900 Kz</span></a>
-    <a class="ligacao" href="#por-dentro">Ver o livro por dentro</a></p>
-    <p class="formato">Livro digital em PDF, entregue por WhatsApp. Pagamento por Multicaixa Express.</p>
+    <a class="botao leve" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20vim%20da%20p%C3%A1gina%20de%20venda%20e%20quero%20as%2010%20p%C3%A1ginas%20gr%C3%A1tis%20do%20Despertador%20de%20Sonhos.">Ler 10 páginas grátis</a></p>
+    <p class="preco-nota">É um livro digital, em PDF: lê-se no telemóvel ou imprime-se. <span data-lancamento>O preço de 4.900 Kz vale até 7 de Janeiro; a partir do dia 8, são 7.900 Kz.</span></p>
+    <p class="formato"><a class="ligacao" href="#por-dentro">Ver o livro por dentro</a></p>
   </div>
   <picture style="display:contents"><source style="display:none" media="(min-width:900px)" srcset="meninos-1100.webp"><img class="heroi-foto" src="heroi-760.webp" width="760" height="877" alt="Seis crianças vestidas com as profissões dos seus sonhos, à frente de um grande despertador dourado" fetchpriority="high"></picture>
 </header>
@@ -277,16 +296,16 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
   </div>
   <ul class="paginas" id="paginas" tabindex="0" aria-label="Páginas do livro">
     <li><button type="button" data-img="capa.webp"><img loading="lazy" src="capa-320.webp" width="480" height="679" alt="Capa do livro Despertador de Sonhos"></button><p>A capa</p></li>
+    <li><button type="button" data-img="pagina-3.webp"><img loading="lazy" src="pagina-3.webp" width="794" height="1123" alt="Índice do livro"></button><p>O índice</p></li>
     <li><button type="button" data-img="pagina-19.webp"><img loading="lazy" src="pagina-19.webp" width="794" height="1123" alt="Página com uma história em nove quadradinhos"></button><p>Cada capítulo abre com uma história</p></li>
     <li><button type="button" data-img="pagina-20.webp"><img loading="lazy" src="pagina-20.webp" width="794" height="1123" alt="Página que explica porque é que vale a pena esperar"></button><p>A ideia, explicada sem complicar</p></li>
     <li><button type="button" data-img="pagina-70.webp"><img loading="lazy" src="pagina-70.webp" width="794" height="1123" alt="Página com as regras de segurança digital"></button><p>As regras contra as burlas</p></li>
     <li><button type="button" data-img="pagina-23.webp"><img loading="lazy" src="pagina-23.webp" width="794" height="1123" alt="Página com perguntas e uma missão de sete dias"></button><p>Perguntas e uma missão para a semana</p></li>
     <li><button type="button" data-img="pagina-153.webp"><img loading="lazy" src="pagina-153.webp" width="794" height="1123" alt="Tabela do guia dos pais, capítulo a capítulo"></button><p>Uma dica para os pais em cada capítulo</p></li>
-    <li><button type="button" data-img="pagina-3.webp"><img loading="lazy" src="pagina-3.webp" width="794" height="1123" alt="Índice do livro"></button><p>O índice</p></li>
     <li><button type="button" data-img="pagina-148.webp"><img loading="lazy" src="pagina-148.webp" width="794" height="1123" alt="Certificado para a criança preencher no fim"></button><p>O certificado, para o fim</p></li>
   </ul>
   <div class="setas"><button type="button" id="antes" aria-label="Páginas anteriores">‹</button><button type="button" id="depois" aria-label="Páginas seguintes">›</button></div>
-  <p class="pedir"><a class="botao whats" id="pedir-amostra" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20quero%20a%20amostra%20gr%C3%A1tis%20do%20Despertador%20de%20Sonhos">Receber 10 páginas grátis no WhatsApp</a></p>
+  <p class="pedir"><a class="botao whats" id="pedir-amostra" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20vim%20da%20p%C3%A1gina%20de%20venda%20e%20quero%20as%2010%20p%C3%A1ginas%20gr%C3%A1tis%20do%20Despertador%20de%20Sonhos.">Receber 10 páginas grátis no WhatsApp</a></p>
 </section>
 
 <section class="ritmo" aria-labelledby="t-ritmo">
@@ -298,42 +317,52 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
       <li>80 perguntas, com as respostas no fim</li>
       <li>30 vídeos em português ou legendados, por código QR</li>
       <li>13 histórias inventadas de quem começou com pouco</li>
-      <li>As ideias de 20 grandes livros, contadas a crianças</li>
+      <li>Lições inspiradas em 20 grandes livros, como Hábitos Atómicos e O Poder do Hábito, adaptadas à linguagem das crianças</li>
       <li>Um guia para os pais, capítulo a capítulo</li>
     </ul>
   </div>
 </section>
 
 <section class="comprar" id="comprar" aria-labelledby="t-comprar">
-  <div class="comprar-cabeca">
-    <h2 id="t-comprar"><span data-preco>4.900 Kz</span>, pagos por Multicaixa Express</h2>
+  <div class="custo">
+    <h2 id="t-comprar">O livro completo, com o nome do seu filho ou da sua filha</h2>
+    <p class="valor" data-preco>4.900 Kz</p>
     <p data-lancamento>Preço de lançamento até 7 de Janeiro de 2027. A partir do dia 8, o livro custa 7.900 Kz.</p>
+    <ul>
+      <li>Livro digital em PDF, com 161 páginas: lê-se no telemóvel, no tablet ou no computador, e pode imprimi-lo para a sua família</li>
+      <li>O nome da criança e um código próprio em todas as páginas</li>
+      <li>Acesso ao Clube Despertador de Sonhos, que estamos a construir e abre em breve</li>
+    </ul>
   </div>
 
-  <ol class="passos">
-    <li>
-      <h3>Transfira <span data-preco>4.900 Kz</span> para este número</h3>
-      <div class="numero">
-        <p><b id="express">925 337 717</b><span>Miguel Manuel</span></p>
-        <button class="botao" type="button" id="copiar" data-copia="925337717">Copiar o número</button>
-      </div>
-      <p>Na aplicação, abra <b>Transferências</b>, escolha <b>Transferências Express</b> e cole o número. Confirme-o antes de pôr o PIN, porque estas transferências não se podem anular.</p>
-    </li>
-    <li>
-      <h3>Diga-nos o nome para pôr no livro</h3>
-      <label for="nome">Nome da família, da mãe ou do pai</label>
-      <input id="nome" name="nome" type="text" maxlength="40" autocomplete="off" placeholder="Família Domingos">
-      <p class="amostra" aria-live="polite"><img loading="lazy" src="capa-320.webp" width="480" height="679" alt=""><span>Este livro é pessoal<b id="amostra-nome">Família Domingos</b></span></p>
-      <p>Cada livro sai com o nome da família e um código próprio em todas as páginas.</p>
-    </li>
-    <li>
-      <h3>Envie o comprovativo por WhatsApp</h3>
-      <p>A mensagem já vai escrita. Só tem de juntar a imagem do comprovativo.</p>
-      <a class="botao whats" id="enviar" href="https://wa.me/244952525716?text=Ol%C3%A1!%20Paguei%20o%20livro%20Despertador%20de%20Sonhos%20e%20envio%20aqui%20o%20comprovativo.">Enviar o comprovativo</a>
-      <p>O livro só é enviado depois do pagamento. Assim que o confirmarmos, personalizamos o livro com o nome que escreveu e enviamo-lo na mesma conversa.</p>
-    </li>
-  </ol>
-  <p class="duvida">Prefere falar connosco antes de pagar? <a id="perguntar" href="https://wa.me/244952525716?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20livro%20Despertador%20de%20Sonhos%20e%20tenho%20uma%20pergunta%3A%20">Escreva para o 952 525 716</a></p>
+  <div class="pedido">
+    <label for="nome">Que nome quer no livro?</label>
+    <input id="nome" name="nome" type="text" maxlength="60" autocomplete="off" placeholder="Nome da criança">
+    <p>Se forem irmãos, pode escrever os dois nomes. No fim de cada página, o livro diz assim:</p>
+    <p class="folha" aria-live="polite">Livro de <b id="amostra-nome">Maria Domingos</b> · código próprio · uso pessoal</p>
+    <a class="botao whats" id="encomendar" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20vim%20da%20p%C3%A1gina%20de%20venda%20e%20quero%20encomendar%20o%20livro%20Despertador%20de%20Sonhos.">Encomendar pelo WhatsApp</a>
+    <p>A mensagem já vai escrita. Tiramos as suas dúvidas e indicamos como pagar. Só paga quando estiver esclarecido.</p>
+  </div>
+
+  <div class="ja">
+    <h3>Prefere pagar já, por Multicaixa Express?</h3>
+    <ol class="passos">
+      <li>
+        <h3>Transfira <span data-preco>4.900 Kz</span> para este número</h3>
+        <div class="numero">
+          <p><b id="express">925 337 717</b><span>Miguel Manuel, autor do livro</span></p>
+          <button class="botao" type="button" id="copiar" data-copia="925337717">Copiar o número</button>
+        </div>
+        <p>Na aplicação, abra <b>Transferências</b>, escolha <b>Transferências Express</b> e cole o número. Confirme o número e o nome antes de pôr o PIN, porque estas transferências não se podem anular.</p>
+      </li>
+      <li>
+        <h3>Envie o comprovativo por WhatsApp</h3>
+        <a class="botao whats" id="enviar" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20paguei%20o%20livro%20Despertador%20de%20Sonhos%20e%20envio%20aqui%20o%20comprovativo.">Enviar o comprovativo</a>
+        <p>Assim que o pagamento for confirmado, recebe o livro na mesma conversa, já com o nome.</p>
+      </li>
+    </ol>
+  </div>
+  <p class="duvida">Tem uma pergunta? <a id="perguntar" href="https://wa.me/244952525716?text=Ol%C3%A1%2C%20vim%20da%20p%C3%A1gina%20de%20venda%20e%20tenho%20uma%20pergunta%20sobre%20o%20livro%3A%20">Escreva para o 952 525 716</a>. É nessa mesma conversa que recebe o livro.</p>
 </section>
 
 <section class="autor" aria-labelledby="t-autor">
@@ -354,11 +383,12 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
 <section class="perguntas" aria-labelledby="t-perguntas">
   <h2 id="t-perguntas">Perguntas de quem está a pensar comprar</h2>
   <div>
-    <details><summary>É um livro em papel?</summary><p>Não. É um PDF com cerca de 13 MB, que recebe no WhatsApp e abre no telemóvel, no tablet ou no computador. Pode imprimir as páginas de actividades ou dar à criança um caderno para escrever as respostas.</p></details>
+    <details open><summary>É um livro em papel?</summary><p>Não. É um livro digital, em PDF, com cerca de 13 MB. Recebe-o no WhatsApp e abre-o no telemóvel, no tablet ou no computador. Pode imprimi-lo em casa ou numa reprografia, para a sua família. A impressão fica por sua conta.</p></details>
     <details><summary>Preciso de internet para ler?</summary><p>Só para receber o ficheiro e para ver os vídeos dos códigos QR, que estão no YouTube. O resto lê-se sem internet.</p></details>
     <details><summary>E se o meu filho não gosta de ler?</summary><p>Cada capítulo começa com um mistério e uma história em quadradinhos, e os textos são curtos. Aos 10 anos pode precisar de companhia nalguns capítulos. Aos 13 lê sozinho.</p></details>
-    <details><summary>Serve para vários irmãos?</summary><p>Sim. O livro é da família e serve para os irmãos da mesma casa. Cada um pode ter o seu caderno.</p></details>
-    <details><summary>Como sei que vou receber o livro?</summary><p>Pode escrever-nos no WhatsApp antes de pagar e fazer as perguntas que quiser. Também estamos no Facebook, na página Despertador de Sonhos. Guarde sempre o comprovativo.</p></details>
+    <details><summary>Tenho filhos de outras idades. Serve?</summary><p>O livro foi feito para crianças dos 10 aos 13 anos. Conforme a compreensão de cada criança, pode servir também para outras idades. Com os mais novos, leia em conjunto. Um adolescente mais velho pode achá-lo simples. Peça as 10 páginas grátis e veja como ele reage.</p></details>
+    <details><summary>Serve para vários irmãos?</summary><p>Sim. O livro serve para os irmãos da mesma casa e pode levar dois nomes. Cada um pode ter o seu caderno.</p></details>
+    <details><summary>Como sei que vou receber o livro?</summary><p>Peça primeiro as 10 páginas grátis e escreva-nos no WhatsApp antes de pagar. Ao transferir, confirme na aplicação que o nome é Miguel Manuel, o autor. Também estamos no Facebook, na página Despertador de Sonhos. Guarde sempre o comprovativo.</p></details>
     <details><summary>Não tenho Multicaixa Express. E agora?</summary><p>Escreva para o WhatsApp 952 525 716 e combinamos outra forma.</p></details>
   </div>
 </section>
@@ -375,10 +405,90 @@ dialog img{width:min(900px,170vw);max-width:none;margin:auto;background:#fff}
   <p>Esta página não guarda os seus dados. O nome que escrever só segue na mensagem que nos enviar.</p>
 </footer>
 
-<p class="barra" id="barra" hidden><span><b data-preco>4.900 Kz</b><small>por WhatsApp, em PDF</small></span><a class="botao" href="#comprar">Quero o livro</a></p>
+<p class="barra" id="barra" hidden><span><b data-preco>4.900 Kz</b><small>livro digital em PDF</small></span><a class="botao" href="#comprar">Quero o livro</a></p>
 
 <dialog id="lente" aria-label="Página do livro em grande"><button type="button" id="fechar">Fechar</button><div><img id="lente-img" alt=""></div></dialog>
 
-<script src="pagina.js" defer></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const WHATS = '244952525716';
+
+  // O preço de lançamento acaba mesmo a 7 de Janeiro de 2027 (hora de Luanda).
+  const fim = Date.parse('2027-01-08T00:00:00+01:00');
+  const lancamento = Date.now() < fim;
+  const preco = lancamento ? '4.900 Kz' : '7.900 Kz';
+  if (!lancamento) {
+    document.querySelectorAll('[data-preco]').forEach(e => { e.textContent = preco; });
+    document.querySelectorAll('[data-lancamento]').forEach(e => e.remove());
+  }
+
+  // Copiar o número do Express
+  const copiar = $('copiar');
+  const copiaAntiga = texto => {
+    const t = document.createElement('textarea');
+    t.value = texto; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { /* sem cópia */ }
+    t.remove();
+    return ok;
+  };
+  let volta;
+  copiar.addEventListener('click', async () => {
+    const n = copiar.dataset.copia;
+    let ok = false;
+    try { await navigator.clipboard.writeText(n); ok = true; } catch (e) { ok = copiaAntiga(n); }
+    if (ok) {
+      copiar.textContent = 'Número copiado';
+    } else {
+      const r = document.createRange(); r.selectNodeContents($('express'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      copiar.textContent = 'Carregue no número para copiar';
+    }
+    clearTimeout(volta);
+    volta = setTimeout(() => { copiar.textContent = 'Copiar o número'; }, 3500);
+  });
+
+  // Nome no livro e mensagens de WhatsApp
+  const nome = $('nome');
+  const ligar = (id, texto) => { $(id).href = `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`; };
+  const escrever = () => {
+    const n = nome.value.trim().replace(/\s+/g, ' ');
+    $('amostra-nome').textContent = n || 'Maria Domingos';
+    ligar('encomendar', `Olá, vim da página de venda e quero encomendar o livro Despertador de Sonhos (${preco}).` + (n ? `\nNome para pôr no livro: ${n}` : ''));
+    ligar('enviar', `Olá, paguei o livro Despertador de Sonhos (${preco}) e envio aqui o comprovativo.\nNome para pôr no livro: ${n}`);
+  };
+  nome.addEventListener('input', escrever);
+  escrever();
+
+  // Páginas do livro
+  const lista = $('paginas');
+  const andar = d => lista.scrollBy({ left: d * lista.clientWidth * 0.7, behavior: 'smooth' });
+  $('antes').addEventListener('click', () => andar(-1));
+  $('depois').addEventListener('click', () => andar(1));
+  const lente = $('lente');
+  lista.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    $('lente-img').src = b.dataset.img;
+    $('lente-img').alt = b.querySelector('img').alt;
+    lente.showModal();
+    lente.querySelector('div').scrollTo(0, 0);
+  });
+  $('fechar').addEventListener('click', () => lente.close());
+  lente.addEventListener('click', e => { if (e.target.tagName === 'DIV') lente.close(); });
+
+  // Barra fixa: aparece depois do início e esconde-se na zona de pagamento
+  const barra = $('barra');
+  const visivel = new Set();
+  const olho = new IntersectionObserver(es => {
+    es.forEach(x => x.isIntersecting ? visivel.add(x.target.id) : visivel.delete(x.target.id));
+    barra.hidden = visivel.size > 0;
+  });
+  olho.observe($('topo'));
+  olho.observe($('comprar'));
+}
+</script>
 </body>
 </html>
