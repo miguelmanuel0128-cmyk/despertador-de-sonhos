@@ -219,6 +219,36 @@ h1{font-size:clamp(27px,7.5vw,46px);line-height:1.06}
 .clube ul{margin:22px 0 0;padding:0;list-style:none}
 .clube li{padding:12px 0;border-top:1px solid #ffffff40}
 .clube li b{display:block;font:700 20px/1.25 Baloo,sans-serif}
+/* Três perguntas, 2 jan 2027 */
+.tres{padding:56px var(--margem);max-width:1080px;margin:auto}
+.tres-cabeca p{margin-top:12px;max-width:46ch}
+.tres fieldset{margin:0;padding:22px 0;border:0;border-top:2px solid var(--noite)}
+.tres .tres-cabeca+div{margin-top:30px}
+.tres legend{float:left;width:100%;padding:0;font:700 22px/1.2 Baloo,sans-serif;color:var(--noite)}
+.tres legend~*{clear:both}
+.tres fieldset p{padding-top:8px;max-width:60ch}
+.tres.viva fieldset p{display:none}
+.simnao:not([hidden]){display:flex;gap:10px;padding-top:14px}
+.simnao label{position:relative;flex:1;margin:0;max-width:220px;cursor:pointer}
+.simnao input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.simnao span{display:block;padding:13px 10px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--noite);color:var(--noite);font:700 20px/1.2 Baloo,sans-serif;text-align:center}
+.simnao label:hover span{background:#dce9ff}
+.simnao input:checked+span{background:var(--azul);box-shadow:none;color:#fff}
+.simnao input:focus-visible+span{outline:3px solid var(--amarelo);outline-offset:3px;box-shadow:0 0 0 7px var(--noite)}
+.resposta{border:3px solid var(--noite);border-radius:5px;overflow:hidden;scroll-margin-top:130px}
+.resposta h3{background:var(--amarelo);border-bottom:3px solid var(--noite);padding:14px 18px 12px}
+.resposta-corpo{padding:16px 18px 20px}
+.resposta ul{list-style:none;margin:14px 0 20px;padding:0}
+.resposta li{padding:12px 0;border-top:1px solid #b9c5de}
+.resposta li b{display:block;font:700 20px/1.25 Baloo,sans-serif;color:var(--azul)}
+.resposta .botao+p{margin-top:12px;font-size:16px}
+.so-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px){
+  .tres{display:grid;grid-template-columns:1fr 1.3fr;gap:0 56px}
+  .tres .tres-cabeca+div{margin-top:6px}
+  .tres-cabeca{position:sticky;top:40px;align-self:start}
+  .resposta-corpo{padding:18px 24px 24px}.resposta h3{padding-inline:24px}
+}
 </style>
 </head>
 <body>
@@ -305,6 +335,49 @@ h1{font-size:clamp(27px,7.5vw,46px);line-height:1.06}
     <h2>A nós também ninguém ensinou</h2>
     <p>Muitos de nós percebemos o que era uma dívida quando já a tínhamos. Falámos em público pela primeira vez já adultos, com a voz a tremer.</p>
     <p>Nenhum pai quer isso para um filho. Mas entre o trabalho, as contas e o cansaço do fim do dia, por onde se começa?</p>
+  </div>
+</section>
+
+<section class="tres" id="tres" aria-labelledby="t-tres">
+  <div class="tres-cabeca">
+    <h2 id="t-tres">Três perguntas para saber por onde começar</h2>
+    <p>Responda a pensar no seu filho ou na sua filha. As respostas ficam só neste ecrã: ninguém as guarda nem as recebe.</p>
+  </div>
+  <div>
+    <fieldset data-titulo="Saber de onde vem o dinheiro" data-falta="nao">
+      <legend>O seu filho sabe de onde vem o dinheiro?</legend>
+      <div class="simnao" hidden>
+        <label><input type="radio" name="p1" value="sim" autocomplete="off"><span>Sim</span></label>
+        <label><input type="radio" name="p1" value="nao" autocomplete="off"><span>Não</span></label>
+      </div>
+      <p>No capítulo 5 aprende que o dinheiro não vem do banco: vem de fazer uma coisa útil para os outros. E treina a descobrir o que faz falta à sua volta.</p>
+    </fieldset>
+    <fieldset data-titulo="Pôr o telemóvel no seu lugar" data-falta="sim">
+      <legend>O seu filho passa mais tempo no telemóvel do que a aprender?</legend>
+      <div class="simnao" hidden>
+        <label><input type="radio" name="p2" value="sim" autocomplete="off"><span>Sim</span></label>
+        <label><input type="radio" name="p2" value="nao" autocomplete="off"><span>Não</span></label>
+      </div>
+      <p>No capítulo 2 aprende a parar antes de ceder à vontade: primeiro os trabalhos, depois os vídeos. No capítulo 16 usa a tecnologia para criar. E o livro pode ser impresso, para ler longe do ecrã.</p>
+    </fieldset>
+    <fieldset data-titulo="Descobrir o que gostava de ser" data-falta="nao">
+      <legend>O seu filho já sabe o que quer ser quando crescer?</legend>
+      <div class="simnao" hidden>
+        <label><input type="radio" name="p3" value="sim" autocomplete="off"><span>Sim</span></label>
+        <label><input type="radio" name="p3" value="nao" autocomplete="off"><span>Não</span></label>
+      </div>
+      <p>Nesta idade é normal não saber. No capítulo 5 faz um mapa das profissões, no 16 escolhe três áreas para explorar e, no projecto final, pensa no que adora fazer e em como pode ajudar os outros.</p>
+    </fieldset>
+    <p class="so-voz" role="status" id="tres-aviso"></p>
+    <div class="resposta" id="resposta" hidden>
+      <h3 id="resposta-titulo"></h3>
+      <div class="resposta-corpo">
+        <p id="resposta-texto"></p>
+        <ul id="resposta-lista"></ul>
+        <a class="botao" href="#comprar">Quero o livro por <span data-preco>4.900 Kz</span></a>
+        <p>Prefere ver primeiro? As páginas do livro estão já a seguir.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -494,6 +567,42 @@ h1{font-size:clamp(27px,7.5vw,46px);line-height:1.06}
   };
   nome.addEventListener('input', escrever);
   escrever();
+
+  // Três perguntas: o resultado é escrito aqui, na própria página; nada é guardado nem enviado
+  const tres = $('tres');
+  const grupos = [...tres.querySelectorAll('fieldset')];
+  const quantas = { 1: 'uma coisa', 2: 'duas coisas', 3: 'três coisas' };
+  const seguintes = [
+    ['Dar tempo ao dinheiro', 'No capítulo 8 faz contas ao dinheiro que cresce com os anos, e aprende que investir também tem riscos.'],
+    ['Confirmar antes de acreditar', 'No capítulo 13 usa quatro perguntas para verificar o que ouve e o que vê.'],
+    ['Pôr uma ideia de pé', 'No projecto final escolhe um problema do bairro, trabalha para o resolver e apresenta o que fez.'],
+  ];
+  let primeira = true;
+  tres.classList.add('viva');
+  tres.querySelectorAll('.simnao').forEach(e => { e.hidden = false; });
+  tres.addEventListener('change', () => {
+    const marcadas = grupos.map(g => g.querySelector('input:checked'));
+    if (marcadas.includes(null)) return;
+    const faltam = grupos.filter((g, i) => marcadas[i].value === g.dataset.falta);
+    const itens = faltam.length ? faltam.map(g => [g.dataset.titulo, g.querySelector('p').textContent]) : seguintes;
+    $('resposta-titulo').textContent = faltam.length ? 'Já sabe por onde começar' : 'O seu filho já tem uma boa base';
+    $('resposta-texto').textContent = faltam.length
+      ? `Tem ${quantas[faltam.length]} para trabalhar com o seu filho. Mais vale começar agora, em casa, do que mais tarde, à custa de erros. O livro ajuda assim:`
+      : 'Pelas suas respostas, o seu filho já deu três passos importantes. Com o livro, avança para os seguintes:';
+    $('resposta-lista').replaceChildren(...itens.map(([titulo, texto]) => {
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = titulo;
+      li.append(b, texto);
+      return li;
+    }));
+    $('resposta').hidden = false;
+    $('tres-aviso').textContent = `${$('resposta-titulo').textContent}. A resposta está por baixo das perguntas.`;
+    if (primeira) {
+      primeira = false;
+      $('resposta').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    }
+  });
 
   // Páginas do livro
   const lista = $('paginas');
